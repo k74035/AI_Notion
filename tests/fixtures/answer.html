@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><style>
+  body{background:#111827;color:#f8fafc;font:16px system-ui}
+  .fixture-visual{width:405px;padding:12px;border:1px solid #64748b;border-radius:9px;background:#182536;box-sizing:border-box}
+  .fixture-visual svg{display:block;background:#213146;margin:7px 0}
+  .fixture-visual table{border-collapse:collapse}.fixture-visual td{border:1px solid #94a3b8;padding:3px 7px}
+</style></head>
+<body><main><article data-turn="assistant"><div class="markdown">
+  <p>Start of the answer</p>
+  <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADElEQVR4nGMImPYcAAMHAc7HHWonAAAAAElFTkSuQmCC" style="width:120px;height:60px" alt="Fixture PNG">
+  <div data-latex="\frac{a}{b}" data-math-display="true">rendered math</div>
+  <section class="fixture-visual" data-testid="optimization-chart">
+    <h3>Optimization convergence</h3>
+    <label>Amplitude <input type="range" min="1" max="8" step="1" value="3" data-visual-var="amplitude"></label>
+    <table><tbody><tr><td>Hit rate</td><td data-visual-var="rate">70</td></tr></tbody></table>
+    <svg width="360" height="110" viewBox="0 0 360 110">
+      <path data-visual-key="wave" d="M0 55 L50 55" stroke="#79c0ff" fill="none"></path>
+      <rect data-visual-key="bar" data-label="Hit rate" data-value="70" x="8" y="20" width="140" height="22" fill="#76d6a6"></rect>
+      <circle data-visual-key="point" cx="70" cy="92" r="6" fill="#fce7a8"><title>Original coordinate: 70</title></circle>
+    </svg>
+    <p>Product: <output data-visual-key="product">210%</output></p>
+    <p data-visual-key="unsafe">original text</p>
+    <button type="button" data-visual-action="reset">Reset</button>
+    <script>globalThis.originalBusinessLogicFixture = true;</script>
+    <script type="application/json" data-visualization-model>
+      {"version":1,"values":{"amplitude":3,"rate":70},"bindings":[
+        {"key":"bar","kind":"attribute","name":"width","value":["mul","rate",2]},
+        {"key":"bar","kind":"tooltip","value":"rate","prefix":"Hit rate: "},
+        {"key":"point","kind":"attribute","name":"cx","value":"rate"},
+        {"key":"product","kind":"text","value":["mul","amplitude","rate"],"suffix":"%"},
+        {"key":"unsafe","kind":"text","value":"rate","prefix":"<img onerror=fixture> "},
+        {"key":"wave","kind":"path","from":0,"to":6.283185307179586,"samples":12,"x":["mul","sample",40],"y":["sub",55,["mul","amplitude",["sin","sample"]]]}
+      ]}
+    </script>
+  </section>
+  <div style="display:block;width:402px;border:2px solid #617088;border-radius:11px;padding:12px">
+    <svg width="355" height="168" viewBox="0 0 355 168">
+      <ellipse cx="72" cy="71" rx="53" ry="17" transform="rotate(-25 72 71)" fill="#42698b"></ellipse>
+      <text x="162" y="71" fill="#f8fafc">β₂ = 62.69°</text>
+    </svg>
+  </div>
+  <!-- TEST_PLOTLY -->
+  <table><tr><td><span data-latex="x^2">inline math</span></td></tr></table>
+  <p>End of the answer</p>
+</div><button aria-label="Copy">Copy</button></article></main></body>
+</html>

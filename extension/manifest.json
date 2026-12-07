@@ -1,0 +1,112 @@
+{
+  "manifest_version": 3,
+  "name": "ChatGPT to Notion Hybrid Copy",
+  "version": "0.5.8",
+  "minimum_chrome_version": "116",
+  "description": "Transfers editable ChatGPT answers and their original visual UI to Notion.",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "clipboardWrite",
+    "offscreen",
+    "alarms",
+    "storage"
+  ],
+  "host_permissions": [
+    "https://api.notion.com/*",
+    "https://images.openai.com/*"
+  ],
+  "options_page": "options.html",
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://chatgpt.com/*",
+        "https://www.chatgpt.com/*",
+        "https://chat.openai.com/*"
+      ],
+      "js": [
+        "vendor/katex.min.js",
+        "vendor/katex-css.js",
+        "visual-model.js",
+        "widget-source.js",
+        "widget-runtime.js",
+        "chart-data.js",
+        "xlsx-reader.js",
+        "plotly-labels.js",
+        "control-runtime.js",
+        "card-model.js",
+        "control-extractor.js",
+        "notion-preview.js",
+        "media-source.js",
+        "image-extractor.js",
+        "code-extractor.js",
+        "notion-blocks.js",
+        "paste-marker.js",
+        "extension-message.js",
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://www.notion.so/*",
+        "https://notion.so/*",
+        "https://www.notion.com/*",
+        "https://notion.com/*",
+        "https://app.notion.com/*"
+      ],
+      "js": [
+        "paste-marker.js",
+        "extension-message.js",
+        "notion-paste.js",
+        "widget-runtime.js",
+        "chart-runtime.js",
+        "interactive-html.js",
+        "notion-inline-chart.js",
+        "notion-checklist.js"
+      ],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://chatgpt.com/*",
+        "https://www.chatgpt.com/*",
+        "https://chat.openai.com/*"
+      ],
+      "js": [
+        "plotly-source.js"
+      ],
+      "world": "MAIN",
+      "run_at": "document_start",
+      "all_frames": true,
+      "match_about_blank": true
+    }
+  ],
+  "action": {
+    "default_title": "Copy latest ChatGPT answer to Notion"
+  },
+  "commands": {
+    "copy-hybrid": {
+      "suggested_key": {
+        "default": "Alt+Shift+Y"
+      },
+      "description": "Copy the latest ChatGPT answer in hybrid format"
+    },
+    "manual-capture": {
+      "suggested_key": {
+        "default": "Alt+Shift+M"
+      },
+      "description": "Open the hybrid preview and mark a visual block"
+    }
+  },
+  "version_name": "0.5.8",
+  "optional_host_permissions": [
+    "https://files.oaiusercontent.com/*",
+    "https://cdn.oaistatic.com/*",
+    "https://th.bing.com/*",
+    "https://images.unsplash.com/*"
+  ]
+}

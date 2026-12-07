@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ChatGPT to Notion</title>
+<style>
+  :root{color-scheme:light dark;font:16px/1.55 system-ui,sans-serif}
+  body{max-width:35rem;margin:5rem auto;padding:0 1.25rem}
+  h1{font-size:1.9rem;margin:0}
+  p{max-width:37em}
+  label{display:block;font-weight:600;margin-top:1.3rem}
+  input,button{font:inherit;border:1px solid GrayText;border-radius:8px;padding:.5rem .7rem}
+  input{display:block;box-sizing:border-box;width:min(27rem,100%);margin:.4rem 0 .85rem}
+  input:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid Highlight;outline-offset:3px}
+  button{cursor:pointer;margin:0 .35rem .3rem 0}
+  button:disabled{cursor:progress}
+  #direct-status{min-height:1.55em;font-weight:600}
+  #direct-status[data-state="error"]{color:light-dark(#9e211d,#ffadab)}
+  #direct-status[data-state="success"]{color:light-dark(#196039,#a2e5b7)}
+</style>
+<h1>ChatGPT to Notion</h1>
+<p>ChatGPT 답변의 <strong>N</strong>을 누른 뒤 Chrome에서 연 Notion 페이지 본문에 <kbd>Ctrl+V</kbd>를 누르세요.</p>
+<form id="direct-setup">
+  <label for="token">Notion API 토큰</label>
+  <input id="token" type="password" autocomplete="off" spellcheck="false" required aria-describedby="direct-status">
+  <button id="direct-connect" type="submit" disabled>Chrome에서 연결</button>
+  <button id="direct-disconnect" type="button" hidden>연결 해제</button>
+</form>
+<p id="direct-status" role="status"></p>
+<p><a href="https://www.notion.so/developers/tokens" target="_blank" rel="noopener noreferrer">Notion에서 개인 액세스 토큰 만들기 ↗</a></p>
+<section id="saved-charts" aria-labelledby="chart-title">
+  <h2 id="chart-title">Notion 차트·카드 편집</h2>
+  <label for="saved-chart">HTML 블록</label>
+  <select id="saved-chart"><option value="">Notion에 붙여넣은 블록 선택</option></select>
+  <form hidden>
+    <table><tbody></tbody></table>
+    <div data-visual-editor hidden></div>
+    <button type="submit">Notion에 저장</button>
+    <button type="button" data-reset>원본 값으로</button>
+  </form>
+  <p role="status"></p>
+</section>
+
+<details id="image-access">
+  <summary>외부 이미지 원본 접근</summary>
+  <p>일부 사이트에서 브라우저가 원본 이미지 파일을 읽을 수 없을 때만 해당 호스트를 허용하세요.</p>
+  <div data-image-hosts></div>
+  <p role="status"></p>
+</details>
+<script src="extension-message.js"></script>
+<script src="options.js"></script>
+<script src="chart-options.js"></script>
+</html>
+
