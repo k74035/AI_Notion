@@ -270,6 +270,8 @@ Chrome 확장 프로그램을 기반으로 동작하며 별도의 로컬 서버�
 
 [GitHub Issues](https://github.com/k74035/gpt_notion-copy/issues)
 
+개발 참여 규칙과 AI(Claude·GPT·Gemini) 협업 절차는 [AGENTS.md](AGENTS.md)와 [docs/collab/WORKFLOW.md](docs/collab/WORKFLOW.md)에 있습니다.
+
 오류 제보 시 다음 정보를 함께 제공해 주세요.
 
 - 확장 프로그램 버전
