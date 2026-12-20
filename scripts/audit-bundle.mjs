@@ -32,7 +32,7 @@ const sources = [
 const omitted = ["extension/vendor/* (KaTeX, 외부 라이브러리)", "tests/chrome.mjs", "tests/stress-fixtures.mjs", "tests/fixtures/*", "tests/notion-probes/*"];
 
 let commit = "unknown";
-try { commit = execFileSync("git", ["-C", root, "rev-parse", "--short", "HEAD"], { encoding: "utf8" }).trim(); } catch {}
+try { commit = execFileSync("git", ["-C", root, "rev-parse", "HEAD"], { encoding: "utf8" }).trim(); } catch {}
 const manifest = JSON.parse(await readFile(join(root, "extension", "manifest.json"), "utf8"));
 const today = new Date().toISOString().slice(0, 10);
 

@@ -7,7 +7,7 @@
 
 **ChatGPT의 답변을 서식과 시각화 구조를 최대한 유지하면서 Notion으로 옮기는 Chrome 확장 프로그램입니다.**
 
-[다운로드](https://github.com/k74035/gpt_notion-copy/releases/latest) · [오류 제보](https://github.com/k74035/gpt_notion-copy/issues)
+[다운로드](https://github.com/k74035/AI_Notion/releases/latest) · [오류 제보](https://github.com/k74035/AI_Notion/issues)
 
 ---
 
@@ -64,7 +64,7 @@ ChatGPT에서 생성된 답변을 Notion으로 복사할 때 수식, 이미지, 
 
 ### 1. 확장 프로그램 다운로드
 
-[최신 버전 다운로드](https://github.com/k74035/gpt_notion-copy/releases/latest)
+[최신 버전 다운로드](https://github.com/k74035/AI_Notion/releases/latest)
 
 Release 페이지 하단의 Assets에서 `notion-hybrid-copy` 설치용 ZIP 파일을 다운로드합니다.
 
@@ -216,7 +216,7 @@ Chrome 확장 프로그램을 기반으로 동작하며 별도의 로컬 서버�
 
 이미 Notion에 복사한 콘텐츠에는 새 변환 기능이 자동으로 적용되지 않으므로 필요한 경우 다시 복사하세요.
 
-[최신 Release 확인](https://github.com/k74035/gpt_notion-copy/releases/latest)
+[최신 Release 확인](https://github.com/k74035/AI_Notion/releases/latest)
 
 ---
 
@@ -268,9 +268,9 @@ Chrome 확장 프로그램을 기반으로 동작하며 별도의 로컬 서버�
 
 오류 제보, 기능 개선 및 새로운 기능에 관한 의견을 환영합니다.
 
-[GitHub Issues](https://github.com/k74035/gpt_notion-copy/issues)
+[GitHub Issues](https://github.com/k74035/AI_Notion/issues)
 
-개발 참여 규칙과 AI(Claude·GPT·Gemini) 협업 절차는 [AGENTS.md](AGENTS.md)와 [docs/collab/WORKFLOW.md](docs/collab/WORKFLOW.md)에 있습니다.
+개발 참여 규칙과 AI(Claude·GPT·Gemini) 협업 절차는 [AGENTS.md](AGENTS.md)와 [협업 절차](docs/collab/WORKFLOW.md)에 있습니다. [GitHub 작업 이슈](https://github.com/k74035/AI_Notion/issues)에서 진행 상태를 확인하고 [인수인계 작업 보드](docs/collab/HANDOFF.md)에서 각 담당의 작업과 검증 기록을 확인할 수 있습니다.
 
 오류 제보 시 다음 정보를 함께 제공해 주세요.
 
@@ -289,7 +289,7 @@ Chrome 확장 프로그램을 기반으로 동작하며 별도의 로컬 서버�
 - Extension Manifest: V3
 - Release Status: Beta
 
-[Release History](https://github.com/k74035/gpt_notion-copy/releases)
+[Release History](https://github.com/k74035/AI_Notion/releases)
 
 ---
 

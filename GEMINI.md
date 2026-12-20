@@ -11,4 +11,4 @@
 - Notion API, Chrome 확장 API, ChatGPT·Gemini 웹 DOM의 최신 변경을 조사하고 출처 링크와 함께 정리합니다.
 - Gemini 웹(gemini.google.com) 답변 지원 작업에서 Gemini 화면의 DOM 구조를 조사해 fixture를 만듭니다.
 
-감사 결과는 `docs/collab/HANDOFF.md`에 남기고, 고쳐야 할 항목은 `docs/collab/ROADMAP.md`에 추가합니다.
+현재 감사는 [T-002](https://github.com/k74035/AI_Notion/issues/1)를 따릅니다. 기준 SHA와 파일·줄을 명시한 보고서를 `docs/collab/audit/`에 저장하고 GitHub 이슈에 연결합니다. 웹 채팅 사용 시 보고서를 이슈로 전달할 수 있습니다. Claude가 감사 지적을 코드에서 검증하고 확인된 항목을 ROADMAP에 반영합니다.

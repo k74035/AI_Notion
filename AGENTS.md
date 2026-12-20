@@ -6,7 +6,7 @@
 - Claude Code는 `CLAUDE.md`, Gemini CLI는 `GEMINI.md`에서 이 파일을 불러옵니다.
 - 규칙을 바꿀 때는 이 파일만 수정합니다. `CLAUDE.md`와 `GEMINI.md`에는 역할별 내용만 둡니다.
 
-협업 절차는 [docs/collab/WORKFLOW.md](docs/collab/WORKFLOW.md), 작업 목록은 [docs/collab/ROADMAP.md](docs/collab/ROADMAP.md), 진행 기록은 [docs/collab/HANDOFF.md](docs/collab/HANDOFF.md)에 있습니다.
+협업 절차는 [docs/collab/WORKFLOW.md](docs/collab/WORKFLOW.md), 작업 목록은 [docs/collab/ROADMAP.md](docs/collab/ROADMAP.md), 진행 기록은 [docs/collab/HANDOFF.md](docs/collab/HANDOFF.md)에 있습니다. 현재 담당과 진행 상황은 [GitHub 이슈](https://github.com/k74035/AI_Notion/issues)에서 확인합니다.
 
 ---
 
@@ -44,7 +44,8 @@ npm run test:chrome -- <chrome> <plotly>   # 격리 Chrome 통합 테스트
 NHC_STRESS=1 npm run test:chrome -- <chrome> <plotly>   # 대용량·전송 복구 시나리오
 ```
 
-- `npm test`는 의존성 설치 없이 동작합니다 (Node 20 이상).
+- `npm test`는 의존성 설치 없이 동작합니다 (Node 20 이상, CI는 Node 22).
+- 단위 테스트 파일을 추가할 때는 `package.json`의 `test` 스크립트에 등록하여 CI에서도 실행되도록 합니다.
 - Chrome 통합 테스트의 두 번째 인수는 Plotly 4.3.1 기본 배포 파일 경로입니다.
 
 ## 4. 코드 규칙
@@ -75,8 +76,8 @@ NHC_STRESS=1 npm run test:chrome -- <chrome> <plotly>   # 대용량·전송 복�
 ## 7. 협업 규칙 (요약)
 
 1. **작업 하나 = 담당 하나 = 브랜치 하나.** 브랜치 이름은 `claude/…`, `gpt/…`, `gemini/…`.
-2. 작업 시작 전 `docs/collab/HANDOFF.md`에서 해당 작업을 **진행 중**으로 표시합니다. 다른 에이전트가 진행 중인 파일은 건드리지 않습니다.
-3. **구현한 에이전트가 리뷰하지 않습니다.** 다른 에이전트 하나가 리뷰한 뒤 병합합니다.
-4. 작업을 마치면 HANDOFF.md에 **무엇을 바꿨는지, 테스트 결과, 남은 문제**를 적습니다.
-5. 병합 전 `npm test`가 통과해야 합니다.
+2. 작업 시작 전 연결된 GitHub 이슈에 **진행 중** 상태, 담당, 기준 커밋 SHA, 작업 범위 및 파일을 기록합니다. `docs/collab/HANDOFF.md`에도 작업 시작과 종료를 남깁니다. 다른 에이전트가 진행 중인 파일은 건드리지 않습니다.
+3. 다른 에이전트가 구현 PR을 리뷰합니다. 리뷰 의견은 PR에 기록하고 리뷰한 커밋 SHA를 남깁니다.
+4. 작업을 마치면 이슈와 HANDOFF.md에 **변경 사항, 관련 감사 ID, PR, 테스트 결과, 남은 문제 및 다음 담당**을 기록합니다. 감사 결과는 기준 SHA와 파일·줄을 함께 남깁니다.
+5. 병합 전 PR의 최신 커밋에서 `npm test`와 GitHub Actions 테스트가 통과해야 합니다.
 6. `main`에 직접 푸시하지 않습니다. 병합은 사용자가 결정합니다.

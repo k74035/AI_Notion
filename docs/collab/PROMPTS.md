@@ -6,6 +6,13 @@ ChatGPT·Gemini를 웹 채팅으로 쓸 때 복사해서 씁니다. `{ }` 부분
 
 ---
 
+## 현재 GitHub 작업을 이어받을 때
+
+- **Gemini:** [#1](https://github.com/k74035/AI_Notion/issues/1)과 `AGENTS.md`를 읽고 지정된 v0.5.8 커밋을 감사해 줘. 발견 사항 ID·파일·줄·심각도·재현 조건이 있는 Markdown 보고서를 작성해 이슈에 연결해 줘.
+- **Claude (감사 검증):** [#2](https://github.com/k74035/AI_Notion/issues/2)와 #1의 보고서를 읽고 코드에서 지적을 검증해 줘. 확인된 항목의 우선순위와 GPT의 작업 기준 SHA·변경 범위·완료 기준을 기록해 줘.
+- **GPT:** [#3](https://github.com/k74035/AI_Notion/issues/3)를 읽고 #2에서 확정한 변경 범위를 구현해 줘. 테스트를 검증하고 PR에 이슈·감사 ID·기준 SHA·결과·미검증 항목을 기록해 줘.
+- **Claude (교차 리뷰):** [#4](https://github.com/k74035/AI_Notion/issues/4)에서 연결된 GPT PR의 최신 커밋을 검토해 줘. 지적과 테스트 결과 및 병합 판단에 필요한 사항을 PR에 남겨 줘.
+
 ## 1. 프로젝트 소개 (대화를 시작할 때 한 번)
 
 ```text
