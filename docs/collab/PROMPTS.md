@@ -62,6 +62,8 @@ Claude·GPT·Gemini 세 AI와 함께 참여한다. 너의 역할은 {구현 / �
 
 ## 4. 전체 코드 감사 (Gemini, 큰 컨텍스트)
 
+**권장:** 아래 템플릿 대신 `node scripts/audit-bundle.mjs audit-bundle.md`로 요청문과 줄 번호가 붙은 소스 전체를 파일 하나로 만들어 첨부하세요. 자세한 방법은 [audit/README.md](audit/README.md)에 있습니다.
+
 ```text
 아래는 extension/ 폴더 전체(vendor 제외)다. 감사 보고서를 써 줘.
 

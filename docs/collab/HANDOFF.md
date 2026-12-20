@@ -9,12 +9,26 @@
 | 작업 | ROADMAP | 담당 | 리뷰 | 브랜치 | 건드리는 파일 | 상태 |
 |---|---|---|---|---|---|---|
 | T-001 | R-01, R-02, R-03 | Claude | GPT 또는 Gemini | `claude/pensive-clarke-brpog7` | `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `package.json`, `docs/collab/*`, `.github/workflows/test.yml` | 리뷰 |
-| T-002 | R-04 | Gemini | Claude | `gemini/code-audit` | (읽기만, 결과는 `docs/collab/audit/`) | 대기 |
+| T-002 | R-04 | Gemini | Claude | `gemini/code-audit` | (읽기만, 결과는 `docs/collab/audit/`) | 진행 — 요청 준비됨 |
 | T-003 | R-05 | Claude | Gemini | `claude/source-adapter` | `extension/content.js`, 새 어댑터 파일, `manifest.json` | 대기 |
 
 ---
 
 ## 기록
+
+### 2026-12-20 · T-002 준비 · Claude
+
+**한 일**
+- `scripts/audit-bundle.mjs`를 추가했습니다. 감사 요청문과 줄 번호가 붙은 소스 41개 파일(약 9,500줄)을 Markdown 하나로 만듭니다.
+- 요청문에 확인 항목 8가지(버그, 중복 전송, 파일 간 불일치, 죽은 코드, 보안, ChatGPT DOM 결합 지점, content.js 분할안, 테스트 공백)와 보고서 형식을 정했습니다.
+- `docs/collab/audit/`에 결과 저장 위치와 처리 절차를 적었습니다.
+
+**테스트**
+- npm test: 29개 통과 / 실패 0 (확장 코드 변경 없음)
+
+**다음 작업**
+- Gemini: 묶음 파일로 감사 보고서 작성 → `docs/collab/audit/2026-12-20-gemini.md`
+- Claude: 보고서의 각 지적을 코드에서 확인하고 확인된 것만 ROADMAP에 반영
 
 ### 2026-12-20 · T-001 · Claude
 
