@@ -261,8 +261,9 @@
   }
 
   function followPath(root, path) {
+    if (path == null) return null;
     let node = root;
-    for (const index of path || []) node = node?.childNodes[index];
+    for (const index of path) node = node?.childNodes[index];
     return node || null;
   }
 
@@ -1025,8 +1026,10 @@
       const headerSource=node.querySelector(':scope > [data-d-component="row"]:has(> h3):has(> [data-d-component="badge"])');
       if (headerSource) {
         const header=followPath(clone,childPath(answer,headerSource));
-        header.dataset.nhcMixedHeader="";
-        mixedNativeParts.push(headerSource);
+        if (header) {
+          header.dataset.nhcMixedHeader="";
+          mixedNativeParts.push(headerSource);
+        }
       }
       const gridSource=node.querySelector(':scope > [data-d-component="grid"]');
       const grid=gridSource && followPath(clone,childPath(answer,gridSource));
@@ -1058,17 +1061,20 @@
       const layout = imageLayout(node);
       if (!layout || !layout.spec.simple || (range && !range.intersectsNode(node))) continue;
       const group = followPath(clone, childPath(answer,node));
-      if (group.closest("[data-nhc-grid]")) continue;
+      if (!group || group.closest("[data-nhc-grid]")) continue;
+      const cells = layout.cells.map(cell => followPath(clone, childPath(answer, cell)));
+      const extras = layout.extras.map(extra => followPath(clone, childPath(answer, extra)));
+      if (cells.some(cell => !cell) || extras.some(extra => !extra)) continue;
       group.dataset.nhcGrid = JSON.stringify(layout.spec.rows.map(row => row.map(cell => cell.widthRatio)));
-      for (const [i,cell] of layout.cells.entries()) followPath(clone,childPath(answer,cell)).dataset.nhcGridCell = String(i);
-      for(const extra of layout.extras)followPath(clone,childPath(answer,extra)).setAttribute("data-notion-hybrid-omit","");
+      for (const [i, cell] of cells.entries()) cell.dataset.nhcGridCell = String(i);
+      for (const extra of extras) extra.setAttribute("data-notion-hybrid-omit", "");
       imageLayouts.push(layout.spec);
     }
     const protectedParts=[...widgetParts,...mixedNativeParts];
     for (const [index, visual] of collectVisuals(answer, marked, audit, rejected, excluded, tasks, widgets, protectedParts).entries()) {
       if (range && !range.intersectsNode(visual)) continue;
       const target = followPath(clone, childPath(answer, visual));
-      if (!target) continue;
+      if (!target) throw new Error("시각화 위치를 찾지 못했습니다. 원본 답변을 다시 열고 복사하세요.");
       const key = String(index);
       target.setAttribute("data-notion-hybrid-visual", key);
       visualTargets.set(key, visual);
@@ -1085,9 +1091,12 @@
     [...partOwners.keys()].map(part=>followPath(clone,childPath(answer,part))).forEach(node=>node?.remove());
     const visualOwners=[...visualTargets,...[...partOwners].map(([part,key])=>[key,part])];
     if (range) {
+      const start = followPath(clone, childPath(answer, range.startContainer));
+      const end = followPath(clone, childPath(answer, range.endContainer));
+      if (!start || !end) throw new Error("선택한 범위를 찾지 못했습니다. 답변 본문을 다시 선택하고 복사하세요.");
       const copiedRange = document.createRange();
-      copiedRange.setStart(followPath(clone, childPath(answer, range.startContainer)), range.startOffset);
-      copiedRange.setEnd(followPath(clone, childPath(answer, range.endContainer)), range.endOffset);
+      copiedRange.setStart(start, range.startOffset);
+      copiedRange.setEnd(end, range.endOffset);
       clone.replaceChildren(copiedRange.cloneContents());
     } else {
       clone.querySelectorAll(OTHER_ROLE_SELECTOR).forEach(node => node.remove());
@@ -1235,6 +1244,12 @@
       cursor = index + text.length;
     }
     return {ok:true,orderPreserved:true,lastParagraphPreserved:before.prose.length ? true : null};
+  }
+
+  function diagnosticAssetIndex(assets, visuals, assetRef) {
+    if (assetRef === undefined) return undefined;
+    const index = assets.findIndex(asset => asset.ref === assetRef || asset.visual && asset.visual === visuals.get(assetRef));
+    return index < 0 ? undefined : index + 1;
   }
 
   async function prepareCopy({ answer, range, allowScreen = false }, marked = new Set(), onProgress = () => {}, previous, excluded = new Set()) {
@@ -1605,7 +1620,7 @@
     }
     const report = { imageLayouts:plan.imageLayouts, sourceInventory:plan.sourceInventory, originalInventory:before.counts, preparedInventory:after.counts, integrity, rejectedBoundaries:plan.rejected, packageId: id, packageVersion: "0.5.8", mediaBytes, nativeBlocks: successful.children.filter((node) => !Object.hasOwn(node, "nhc_asset")).length,
       codeBlocks: wrapper.querySelectorAll("pre").length, diagnostics };
-    Object.assign(bundle, { packageVersion:"0.5.8", autoPartial:false, warnings, diagnostics: diagnostics.map(({contentId, status, stage, errorCode, source, runtime, assetRef}) => ({contentId, status, stage, errorCode, source, runtime, assetIndex:assetRef === undefined ? undefined : bundle.assets.findIndex(asset=>asset.ref===assetRef || asset.visual && asset.visual===visuals.get(assetRef))+1})) });
+    Object.assign(bundle, { packageVersion:"0.5.8", autoPartial:false, warnings, diagnostics: diagnostics.map(({contentId, status, stage, errorCode, source, runtime, assetRef}) => ({contentId, status, stage, errorCode, source, runtime, assetIndex:diagnosticAssetIndex(bundle.assets, visuals, assetRef)})) });
     return { id, meaningful, wrapper, visuals, images, assets, theme, warnings, entries, bundle, report, plan };
   }
 
