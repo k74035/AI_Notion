@@ -8,16 +8,23 @@
 
 | 작업 | ROADMAP | 담당 | 리뷰 | 브랜치 | 건드리는 파일 | 상태 |
 |---|---|---|---|---|---|---|
-| T-001 | R-01, R-02, R-03 | Claude + GPT | 다른 에이전트 | `gpt/collaboration-handoff` (Claude 키트 포함) | 협업 문서, CI, 테스트 명령 | PR 리뷰 |
-| [T-002](https://github.com/k74035/AI_Notion/issues/1) | R-04 | Gemini | Claude | `gemini/code-audit` | `docs/collab/audit/` | 감사 준비 완료 |
-| [T-003](https://github.com/k74035/AI_Notion/issues/2) | R-04, R-05 | Claude | GPT | `claude/audit-triage` | 감사 검증 기록, ROADMAP, 설계 | T-002 대기 |
-| T-004 선행 수정 | R-05 | GPT | Claude, Gemini | `gpt/fix-a01-a03-transfer` | notion-writer.js, notion-direct.js, tests/writer.mjs, HANDOFF.md | 리뷰 준비 |
-| [T-004](https://github.com/k74035/AI_Notion/issues/3) | R-05 | GPT | Claude | `gpt/source-adapter` | T-003 확정 범위 (content.js, 어댑터, manifest, 테스트) | T-003 대기 |
-| [T-005](https://github.com/k74035/AI_Notion/issues/4) | R-05 | Claude | 필요 시 Gemini 추가 리뷰 | T-004의 PR | PR 리뷰 및 검증 기록 | T-004 PR 대기 |
+| T-001 | R-01, R-02, R-03 | Claude + GPT | 다른 에이전트 | `gpt/collaboration-handoff` (Claude 키트 포함) | 협업 문서, CI, 테스트 명령 | [PR #5 병합 완료](https://github.com/k74035/AI_Notion/pull/5) |
+| [T-002](https://github.com/k74035/AI_Notion/issues/1) | R-04 | Gemini | Claude | `gpt/gemini-audit-handoff` | `docs/collab/audit/` | [PR #6 병합 완료](https://github.com/k74035/AI_Notion/pull/6) |
+| [T-003](https://github.com/k74035/AI_Notion/issues/2) | R-04, R-05 | Claude | GPT | `claude/audit-triage` | 감사 검증 기록, ROADMAP, 설계 | 1차 검증 완료, 나머지 검증 및 설계 진행 |
+| T-004 선행 수정 | R-05 | GPT | Claude, Gemini | `gpt/fix-a01-a03-transfer` | notion-writer.js, notion-direct.js, tests/writer.mjs, HANDOFF.md | [PR #7 병합 완료](https://github.com/k74035/AI_Notion/pull/7) |
+| [T-004](https://github.com/k74035/AI_Notion/issues/3) | R-05 | GPT | Claude | `gpt/source-adapter` | T-003 확정 범위 (content.js, 어댑터, manifest, 테스트) | 다음 선행 수정 및 어댑터 범위 확정 대기 |
+| [T-005](https://github.com/k74035/AI_Notion/issues/4) | R-05 | Claude | 필요 시 Gemini 추가 리뷰 | T-004의 PR | PR 리뷰 및 검증 기록 | PR #7 리뷰 완료, 후속 PR 대기 |
 
 ---
 
 ## 기록
+
+### 2026-12-21 · 협업 진행 상태 최신화 · GPT
+
+- 사용자 요청에 따라 협업 키트 [#5](https://github.com/k74035/AI_Notion/pull/5), Gemini 감사 보고서 [#6](https://github.com/k74035/AI_Notion/pull/6), A-01·A-03 선행 수정 [#7](https://github.com/k74035/AI_Notion/pull/7)을 `main`에 병합했습니다. 구현 병합 커밋은 `d88374f79d94ee35214e4acb65c1311a956655d7`입니다.
+- Claude와 Gemini가 PR #7을 독립 리뷰하고 병합 차단 지적이 없는 것으로 보고했습니다. 병합 후 단위 테스트 38개와 [main GitHub Actions](https://github.com/k74035/AI_Notion/actions/runs/50742074847)가 성공했습니다. 실제 Chrome·Notion 전송 검증은 남아 있습니다.
+- Gemini 감사 보고서는 A-01~A-25를 포함합니다. #1은 완료 처리했으며 #2~#4의 후속 작업은 열려 있습니다.
+- 다음 담당은 Claude입니다. A-02·A-06 및 버전 체크리스트의 구현 범위를 정리하여 GPT에게 전달합니다. A-11은 실제 Notion 응답 샘플 확보 후 검토하고 R-05 소스 어댑터 설계를 이어갑니다.
 
 ### 2026-12-21 · T-004 선행 수정 · GPT
 
