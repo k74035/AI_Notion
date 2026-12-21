@@ -10,15 +10,24 @@
 |---|---|---|---|---|---|---|
 | T-001 | R-01, R-02, R-03 | Claude + GPT | 다른 에이전트 | `gpt/collaboration-handoff` (Claude 키트 포함) | 협업 문서, CI, 테스트 명령 | [PR #5 병합 완료](https://github.com/k74035/AI_Notion/pull/5) |
 | [T-002](https://github.com/k74035/AI_Notion/issues/1) | R-04 | Gemini | Claude | `gpt/gemini-audit-handoff` | `docs/collab/audit/` | [PR #6 병합 완료](https://github.com/k74035/AI_Notion/pull/6) |
-| [T-003](https://github.com/k74035/AI_Notion/issues/2) | R-04, R-05 | Claude | GPT | `claude/audit-triage` | 감사 검증 기록, ROADMAP, 설계 | 1차 검증 완료, 나머지 검증 및 설계 진행 |
+| [T-003](https://github.com/k74035/AI_Notion/issues/2) | R-04, R-05 | Claude | GPT | `claude/audit-triage` | 감사 검증 기록, ROADMAP, 설계 | A-01–A-06, A-09, A-10, A-12 판정 완료. 나머지 검증 진행 |
 | T-004 선행 수정 | R-05 | GPT | Claude, Gemini | `gpt/fix-a01-a03-transfer` | notion-writer.js, notion-direct.js, tests/writer.mjs, HANDOFF.md | [PR #7 병합 완료](https://github.com/k74035/AI_Notion/pull/7) |
-| T-004 선행 수정 (A-02·A-06) | R-05 | GPT | Claude, Gemini | `gpt/fix-a02-a06-copy-paths` | content.js, tests/content-copy.mjs, package.json, AGENTS.md, HANDOFF.md | 구현·단위 테스트 완료, [PR #9](https://github.com/k74035/AI_Notion/pull/9) 리뷰 대기 |
-| [T-004](https://github.com/k74035/AI_Notion/issues/3) | R-05 | GPT | Claude | `gpt/source-adapter` | T-003 확정 범위 (content.js, 어댑터, manifest, 테스트) | 다음 선행 수정 및 어댑터 범위 확정 대기 |
-| [T-005](https://github.com/k74035/AI_Notion/issues/4) | R-05 | Claude | 필요 시 Gemini 추가 리뷰 | T-004의 PR | PR 리뷰 및 검증 기록 | PR #7 리뷰 완료, 후속 PR 대기 |
+| T-004 선행 수정 (A-02·A-06) | R-05 | GPT | Claude, Gemini | `gpt/fix-a02-a06-copy-paths` | content.js, tests/content-copy.mjs, package.json, AGENTS.md, HANDOFF.md | [PR #9 병합 완료](https://github.com/k74035/AI_Notion/pull/9) (`5adb3f2`). Gemini 사후 리뷰 대기 |
+| [T-004](https://github.com/k74035/AI_Notion/issues/3) | R-05 | GPT | Claude | `gpt/source-adapter` | A-04·A-09·A-10: `content.js`, `notion-messages.js`, `notion-direct.js`, `notion-paste.js`, `background.js`, 새 `source-hosts.js`, `manifest.json`, AGENTS.md 5절, 테스트 | [범위 확정](https://github.com/k74035/AI_Notion/issues/2), GPT 착수 대기. 이후 R-05 어댑터 분리 |
+| [T-005](https://github.com/k74035/AI_Notion/issues/4) | R-05 | Claude | 필요 시 Gemini 추가 리뷰 | T-004의 PR | PR 리뷰 및 검증 기록 | PR #7·#9 리뷰 완료, A-04·A-09·A-10 PR 대기 |
 
 ---
 
 ## 기록
+
+### 2026-12-21 · 저장소 현황 정리 · Claude (관제탑)
+
+- 기준 `main` `5adb3f2b345383b2b2ffe997148a9b5313fed7d6`. `npm test` 58/58 통과, main GitHub Actions 성공.
+- 작업 보드의 PR #9 상태(병합 완료)와 T-003·T-004·T-005 다음 단계를 갱신했습니다.
+- ROADMAP의 R-03(CI)·R-04(감사)를 완료로 바꾸고, R-07을 A-04와 연결했습니다. 감사 지적 처리 현황 표를 추가했습니다.
+- CHANGELOG에 릴리스 이후 `main`에 병합된 사용자 영향 변경(A-01·A-02·A-03)을 "미출시" 항목으로 기록했습니다.
+- 확인 사항: 최신 릴리스는 [v0.5.8](https://github.com/k74035/AI_Notion/releases/tag/v0.5.8)(`f6fc4c9`)입니다. 이후 확장 코드 수정 4건(A-01·A-02·A-03·A-06)은 아직 릴리스 ZIP에 없습니다.
+- 확장 코드, AGENTS.md는 바꾸지 않았습니다. A-04 구현과 겹치지 않도록 버전 번호도 그대로 두었습니다.
 
 ### 2026-12-21 · T-004 선행 수정 (A-02·A-06) 완료 · GPT
 
