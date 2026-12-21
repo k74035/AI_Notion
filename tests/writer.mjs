@@ -154,6 +154,84 @@ test("failed uploads cannot insert a page of placeholders, even after approval",
 });
 
 
+for (const marker of ["[첨부 자료 [최종].pdf 준비 실패]", "[이미지 준비 실패]", "[시각화 3 준비 실패] [그림 3]"]) {
+  test("failure markers alone cannot authorize insertion: "+marker,()=>{
+    const w=worker(server());
+    const batch={...bundle([p(marker)]),warnings:{preparationFailed:1},autoPartial:true};
+    assert.throws(()=>w.directApproval(batch,{...fresh(),errors:[{assetIndex:1}]}),/본문이나 파일/);
+    assert.throws(()=>w.directApproval(batch,fresh()),/본문이나 파일/);
+  });
+}
+
+test("real text between attachment markers still allows partial approval",()=>{
+  const w=worker(server());
+  const batch=bundle([p("[첨부 a.pdf 준비 실패]실제 본문[첨부 b.pdf 준비 실패]")]);
+  assert.equal(w.directApproval(batch,{...fresh(),errors:[{assetIndex:1}]}).phase,"approval");
+});
+
+test("preparation failures allow real content and successful files without extra approval",()=>{
+  const w=worker(server());
+  const marker=p("[이미지 준비 실패]");
+  const batch={...bundle([marker]),warnings:{preparationFailed:1}};
+  assert.equal(w.directApproval(bundle([marker]),fresh()),null);
+  assert.equal(w.directApproval({...batch,children:[marker,p("본문")]},fresh()),null);
+  assert.equal(w.directApproval({...batch,children:[marker,{nhc_asset:0}]},
+    {...fresh(),uploaded:[block("file",{type:"file_upload",file_upload:{id:"media"}})]}),null);
+});
+
+const remoteBatch = {
+  ...bundle([p("본문"),{nhc_asset:0}]), warnings:{},
+  assets:[{type:"remote",mediaType:"image",url:"https://example.invalid/image.png",filename:"image.png"}]
+};
+
+for (const transport of ["network","timeout"]) test("remote import resumes after "+transport,async()=>{
+  const api=server();
+  const state=fresh();
+  const failure=Object.assign(Error(transport),{status:0,transport});
+  const calls=[];
+  let interrupted=false;
+  const mock={request:async(method,path,body)=>{
+    if (!path.startsWith("/file_uploads")) return api.request(method,path,body);
+    calls.push(method+" "+path);
+    if (method==="POST" && transport==="timeout") return {id:"media",status:"pending"};
+    if (!interrupted) { interrupted=true; throw failure; }
+    return {id:"media",status:"uploaded"};
+  }};
+  const w=worker(mock);
+  w.setTimeout=resolve=>resolve();
+  let snapshot=clone(state);
+  await assert.rejects(w.write({},"page",[],remoteBatch,false,state,async()=>{snapshot=clone(state);}),e=>e===failure);
+  assert.equal(api.requests.length,0);
+  assert.equal(state.uploaded.length,0);
+  assert.equal(state.errors.length,0);
+  const resumed=worker(mock);
+  resumed.setTimeout=w.setTimeout;
+  const result=await resumed.write({},"page",[],remoteBatch,false,snapshot,async()=>{});
+  assert.equal(result.phase,"done");
+  assert.equal(api.requests.length,1);
+  assert.equal(api.result()[1].image.type,"file_upload");
+  assert.deepEqual(calls,transport==="timeout"
+    ? ["POST /file_uploads","GET /file_uploads/media","GET /file_uploads/media"]
+    : ["POST /file_uploads","POST /file_uploads"]);
+});
+
+test("ordinary upload failure still requests partial approval on status zero",async()=>{
+  const w=worker({request:async()=>{throw Object.assign(Error("network"),{status:0});}});
+  const batch={...remoteBatch,assets:[{type:"image",kind:"png"}]};
+  const result=await w.write({},"page",[],batch,false,fresh(),async()=>{});
+  assert.equal(result.phase,"approval");
+  assert.equal(result.errors[0].status,0);
+});
+
+test("explicit remote import rejection still permits an external link",async()=>{
+  const api=server();
+  const w=worker({request:(method,...args)=>method==="POST"
+    ? Promise.reject(Object.assign(Error("unsupported"),{status:422})) : api.request(method,...args)});
+  const result=await w.write({},"page",[],remoteBatch,false,fresh(),async()=>{});
+  assert.equal(result.assets[0].route,"external_link");
+  assert.equal(api.result()[1].image.external.url,remoteBatch.assets[0].url);
+});
+
 test("an 80-block response loss is reconciled before the next batch without inserting again",async()=>{
   const api=server(),w=worker(api), state=fresh();
   const rows=Array.from({length:101},(_,i)=>p("stage "+i));

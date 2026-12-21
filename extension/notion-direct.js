@@ -424,7 +424,7 @@ async function writeDirectCopy(credential, page, anchors, batch, dark, checkpoin
             });
             checkpoint.imports[index].status="uploaded";
           } catch (error) {
-            if ([401,403,429].includes(error.status) || error.status === undefined) throw error;
+            if ([0,401,403,429].includes(error.status) || error.status === undefined) throw error;
             checkpoint.imports[index] = {...checkpoint.imports[index],status:"external_link",apiStatus:error.status};
             uploaded[index] = {object:"block",type:asset.mediaType,[asset.mediaType]:{
               type:"external",external:{url:asset.url},...(asset.mediaType==="file"?{name:asset.filename}:{})
@@ -436,7 +436,7 @@ async function writeDirectCopy(credential, page, anchors, batch, dark, checkpoin
         uploaded[index] = await fallback(asset, index, error);
       }
     } catch (error) {
-      if ([401, 403, 429].includes(error.status)) throw error;
+      if ([401, 403, 429].includes(error.status) || (batch.assets[index].type === "remote" && error.status === 0)) throw error;
       markFailure(index, error, "file_upload");
     }
     await save();

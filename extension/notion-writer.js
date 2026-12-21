@@ -77,9 +77,10 @@ function nextDirectBatch(rows, position) {
 
 function directApproval(batch, checkpoint) {
   const { errors, uploaded } = checkpoint;
-  if (!errors.length) return null;
+  if (!errors.length && !batch.warnings?.preparationFailed) return null;
+  // media-source.js fileMetadata limits the entire filename, including its extension, to 145 code points.
   const meaningful = rich => rich?.some(r => r.type === "equation" || r.text?.content
-    .replace(/\[(?:(?:이미지|시각화) \d+ 준비 실패|그림 \d+)\]/g, "").trim());
+    .replace(/\[(?:(?:이미지(?: \d+)?|시각화 \d+|첨부 .{1,145}?) 준비 실패|그림 \d+)\]/gu, "").trim());
   function hasContent(items) {
     return items.some(item => {
       if (Object.hasOwn(item, "nhc_asset")) return ["embed","image","file","table","toggle"].includes(uploaded[item.nhc_asset]?.type)
