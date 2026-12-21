@@ -39,7 +39,7 @@ ChatGPT DOM에 묶인 셀렉터는 `extension/content.js` 앞부분(`CHAT_HOSTS`
 ## 3. 명령어
 
 ```bash
-npm test                                   # Node 단위 테스트 (현재 38개, 모두 통과해야 함)
+npm test                                   # Node 단위 테스트 (현재 58개, 모두 통과해야 함)
 npm run test:chrome -- <chrome> <plotly>   # 격리 Chrome 통합 테스트
 NHC_STRESS=1 npm run test:chrome -- <chrome> <plotly>   # 대용량·전송 복구 시나리오
 ```

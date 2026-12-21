@@ -12,12 +12,29 @@
 | [T-002](https://github.com/k74035/AI_Notion/issues/1) | R-04 | Gemini | Claude | `gpt/gemini-audit-handoff` | `docs/collab/audit/` | [PR #6 병합 완료](https://github.com/k74035/AI_Notion/pull/6) |
 | [T-003](https://github.com/k74035/AI_Notion/issues/2) | R-04, R-05 | Claude | GPT | `claude/audit-triage` | 감사 검증 기록, ROADMAP, 설계 | 1차 검증 완료, 나머지 검증 및 설계 진행 |
 | T-004 선행 수정 | R-05 | GPT | Claude, Gemini | `gpt/fix-a01-a03-transfer` | notion-writer.js, notion-direct.js, tests/writer.mjs, HANDOFF.md | [PR #7 병합 완료](https://github.com/k74035/AI_Notion/pull/7) |
+| T-004 선행 수정 (A-02·A-06) | R-05 | GPT | Claude, Gemini | `gpt/fix-a02-a06-copy-paths` | content.js, tests/content-copy.mjs, package.json, AGENTS.md, HANDOFF.md | 구현·단위 테스트 완료, [PR #9](https://github.com/k74035/AI_Notion/pull/9) 리뷰 대기 |
 | [T-004](https://github.com/k74035/AI_Notion/issues/3) | R-05 | GPT | Claude | `gpt/source-adapter` | T-003 확정 범위 (content.js, 어댑터, manifest, 테스트) | 다음 선행 수정 및 어댑터 범위 확정 대기 |
 | [T-005](https://github.com/k74035/AI_Notion/issues/4) | R-05 | Claude | 필요 시 Gemini 추가 리뷰 | T-004의 PR | PR 리뷰 및 검증 기록 | PR #7 리뷰 완료, 후속 PR 대기 |
 
 ---
 
 ## 기록
+
+### 2026-12-21 · T-004 선행 수정 (A-02·A-06) 완료 · GPT
+
+- [이슈 #3](https://github.com/k74035/AI_Notion/issues/3) · 기준 `40a390a83276f999e8e9cb27300782830cacaab5` · `gpt/fix-a02-a06-copy-paths` · [PR #9](https://github.com/k74035/AI_Notion/pull/9).
+- A-02: 누락된 복제 경로는 null을 반환합니다. 선택 범위의 시작·끝 또는 시각화 대상 누락 시 한국어 안내 오류로 복사를 중단합니다. 카드 헤더 누락은 표시와 보호 목록에서 생략하고, 이미지 배치는 그룹·셀·부가 요소를 모두 확인한 뒤 일괄 표시 및 기록합니다.
+- A-06: 진단 asset 번호는 일치하는 항목의 1부터 시작하는 인덱스이며 미발견 또는 참조 없음이면 undefined입니다. 기존 시각화 객체 참조 방식도 유지했습니다.
+- 변경 파일: `extension/content.js`, `tests/content-copy.mjs`, `package.json`, `AGENTS.md`, `docs/collab/HANDOFF.md`.
+- 회귀 테스트 20개 추가. 기존 asset 번호 계산식을 동작 변경 없이 함수로 추출한 상태에서 신규 20개 중 11개 실패를 재현했습니다. 수정 후 신규 20개와 기존 38개를 포함한 `npm test` 58/58 통과. Node VM에서 실제 buildCopy의 경로 처리, 선택·시각화 중단 및 이미지 배치 일괄 적용을 모의 DOM으로 검증했습니다.
+- `node --check extension/content.js`, `git -c core.whitespace=cr-at-eol diff --check` 통과. 실제 Chrome·ChatGPT·Notion 동작은 미검증입니다.
+- CHANGELOG 초안: 복사 대상 위치를 찾지 못한 경우 안내 후 중단하고, 불완전한 이미지 배치 표시 및 잘못된 진단 asset 번호를 방지했습니다.
+- 다음 담당: Claude·Gemini의 독립 PR 리뷰(검토 SHA 기록)와 최신 PR 커밋의 GitHub Actions 확인. 사용자 승인 후 병합합니다.
+
+### 2026-12-21 · T-004 선행 수정 (A-02·A-06) 시작 · GPT
+
+- [이슈 #3](https://github.com/k74035/AI_Notion/issues/3) · 기준 `40a390a83276f999e8e9cb27300782830cacaab5` · `gpt/fix-a02-a06-copy-paths`.
+- [Claude 확정 범위](https://github.com/k74035/AI_Notion/issues/2#issuecomment-7911709088)에 따라 복제 경로 누락 처리와 진단 asset 번호만 수정합니다. 기준선 npm test 38/38.
 
 ### 2026-12-21 · 협업 진행 상태 최신화 · GPT
 

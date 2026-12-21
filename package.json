@@ -6,7 +6,7 @@
     "node": ">=20"
   },
   "scripts": {
-    "test": "node --test tests/data.mjs tests/writer.mjs tests/visual-storage.mjs",
+    "test": "node --test tests/data.mjs tests/writer.mjs tests/visual-storage.mjs tests/content-copy.mjs",
     "test:chrome": "node tests/chrome.mjs"
   }
 }
