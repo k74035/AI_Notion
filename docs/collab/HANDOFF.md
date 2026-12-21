@@ -11,12 +11,21 @@
 | T-001 | R-01, R-02, R-03 | Claude + GPT | 다른 에이전트 | `gpt/collaboration-handoff` (Claude 키트 포함) | 협업 문서, CI, 테스트 명령 | PR 리뷰 |
 | [T-002](https://github.com/k74035/AI_Notion/issues/1) | R-04 | Gemini | Claude | `gemini/code-audit` | `docs/collab/audit/` | 감사 준비 완료 |
 | [T-003](https://github.com/k74035/AI_Notion/issues/2) | R-04, R-05 | Claude | GPT | `claude/audit-triage` | 감사 검증 기록, ROADMAP, 설계 | T-002 대기 |
+| T-004 선행 수정 | R-05 | GPT | Claude, Gemini | `gpt/fix-a01-a03-transfer` | notion-writer.js, notion-direct.js, tests/writer.mjs, HANDOFF.md | 리뷰 준비 |
 | [T-004](https://github.com/k74035/AI_Notion/issues/3) | R-05 | GPT | Claude | `gpt/source-adapter` | T-003 확정 범위 (content.js, 어댑터, manifest, 테스트) | T-003 대기 |
 | [T-005](https://github.com/k74035/AI_Notion/issues/4) | R-05 | Claude | 필요 시 Gemini 추가 리뷰 | T-004의 PR | PR 리뷰 및 검증 기록 | T-004 PR 대기 |
 
 ---
 
 ## 기록
+
+### 2026-12-21 · T-004 선행 수정 · GPT
+
+- [이슈 #3](https://github.com/k74035/AI_Notion/issues/3) · `gpt/fix-a01-a03-transfer` · 기준 `44da3f666ca4694bb17dd38e20140f4149e889e6` (PR #5). 감사 기준 `efb86b1`과 확장 코드 동일.
+- 시작 범위는 A-01(`notion-writer.js:82`) 실패 안내만 남은 본문 판정과 A-03(`notion-direct.js:427`) 미디어 가져오기 통신 오류 처리 및 회귀 테스트로 한정합니다.
+- 구현 완료. 준비 실패만 남은 답변을 차단하고 실제 본문과 정상 파일을 허용합니다. 원격 미디어 통신 오류 시 중단하고 재개 시 저장된 업로드 ID를 사용합니다. 본문 쓰기 기록과 명시적 거부 처리 정책을 유지했습니다.
+- `tests/writer.mjs`에서 수정 전 5건 실패를 재현했습니다. 수정 후 `npm test` 38건 통과. 기존 CRLF 파일에서 기본 공백 검사가 CR을 지적해 `git -c core.whitespace=cr-at-eol diff --check`로 확인했습니다. 실제 Chrome·Notion은 미검증입니다.
+- 다음 담당은 Claude와 Gemini입니다. [이슈 #3의 연결 PR](https://github.com/k74035/AI_Notion/issues/3)에서 각각 재개 시 본문 1회 삽입과 실패 표시 판정을 검토합니다.
 
 ### 2026-12-20 · T-001 · GPT
 
