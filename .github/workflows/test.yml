@@ -2,7 +2,7 @@ name: test
 
 on:
   push:
-    branches: [main, "claude/**", "gpt/**", "gemini/**"]
+    branches: [main, "claude/**"]
   pull_request:
 
 permissions:
