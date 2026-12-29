@@ -270,7 +270,7 @@ Chrome 확장 프로그램을 기반으로 동작하며 별도의 로컬 서버�
 
 [GitHub Issues](https://github.com/k74035/AI_Notion/issues)
 
-개발 참여 규칙과 AI(Claude·GPT·Gemini) 협업 절차는 [AGENTS.md](AGENTS.md)와 [협업 절차](docs/collab/WORKFLOW.md)에 있습니다. [GitHub 작업 이슈](https://github.com/k74035/AI_Notion/issues)에서 진행 상태를 확인하고 [인수인계 작업 보드](docs/collab/HANDOFF.md)에서 각 담당의 작업과 검증 기록을 확인할 수 있습니다.
+이 프로젝트는 Claude가 개발하고, 병합은 저장소 소유자가 승인합니다. 개발 규칙은 [AGENTS.md](AGENTS.md)와 [작업 절차](docs/collab/WORKFLOW.md)에 있습니다. [GitHub 작업 이슈](https://github.com/k74035/AI_Notion/issues)에서 진행 상태를, [작업 보드](docs/collab/HANDOFF.md)에서 작업과 검증 기록을 확인할 수 있습니다.
 
 오류 제보 시 다음 정보를 함께 제공해 주세요.
 

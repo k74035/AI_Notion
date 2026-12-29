@@ -1,12 +1,10 @@
-# AGENTS.md — 공통 작업 규칙 (Claude · GPT · Gemini)
+# AGENTS.md — 작업 규칙
 
-이 파일은 이 저장소에서 일하는 **모든 AI 에이전트의 단일 기준 문서**입니다.
+이 파일은 이 저장소의 **단일 기준 문서**입니다. 2026-12-29부터 이 프로젝트는 **Claude 단독으로 개발**합니다. Claude Code는 `CLAUDE.md`에서 이 파일을 불러옵니다.
 
-- GPT(Codex CLI·ChatGPT)는 이 파일을 직접 읽습니다.
-- Claude Code는 `CLAUDE.md`, Gemini CLI는 `GEMINI.md`에서 이 파일을 불러옵니다.
-- 규칙을 바꿀 때는 이 파일만 수정합니다. `CLAUDE.md`와 `GEMINI.md`에는 역할별 내용만 둡니다.
-
-협업 절차는 [docs/collab/WORKFLOW.md](docs/collab/WORKFLOW.md), 작업 목록은 [docs/collab/ROADMAP.md](docs/collab/ROADMAP.md), 진행 기록은 [docs/collab/HANDOFF.md](docs/collab/HANDOFF.md)에 있습니다. 현재 담당과 진행 상황은 [GitHub 이슈](https://github.com/k74035/AI_Notion/issues)에서 확인합니다.
+- 규칙을 바꿀 때는 이 파일만 수정합니다. `CLAUDE.md`에는 역할만 둡니다.
+- 작업 절차는 [docs/collab/WORKFLOW.md](docs/collab/WORKFLOW.md), 작업 목록은 [docs/collab/ROADMAP.md](docs/collab/ROADMAP.md), 진행 기록은 [docs/collab/HANDOFF.md](docs/collab/HANDOFF.md)에 있습니다. 현재 진행 상황은 [GitHub 이슈](https://github.com/k74035/AI_Notion/issues)에서 확인합니다.
+- 2026-12-20–12-29의 Claude·GPT·Gemini 협업 기록(감사 보고서, HANDOFF 기록, PR #5–#10)은 이력으로 남겨 둡니다.
 
 ---
 
@@ -59,7 +57,7 @@ NHC_STRESS=1 npm run test:chrome -- <chrome> <plotly>   # 대용량·전송 복�
 
 ## 5. 버전 올리기 체크리스트
 
-버전 문자열은 여러 곳에 있습니다. 릴리스 담당만 한 번에 바꿉니다.
+버전 문자열은 여러 곳에 있습니다. 릴리스할 때 한 번에 바꿉니다.
 
 - `extension/manifest.json` — `version`, `version_name`
 - `extension/content.js` — 첫 줄 근처의 `__notionHybridCopyVersion` (2곳)
@@ -73,11 +71,11 @@ NHC_STRESS=1 npm run test:chrome -- <chrome> <plotly>   # 대용량·전송 복�
 - `host_permissions`를 넓히지 않습니다. 필요하면 `optional_host_permissions`에 추가하고 ROADMAP에 사유를 적습니다.
 - `extension/vendor/`의 파일을 수정하지 않습니다.
 
-## 7. 협업 규칙 (요약)
+## 7. 작업 규칙 (요약)
 
-1. **작업 하나 = 담당 하나 = 브랜치 하나.** 브랜치 이름은 `claude/…`, `gpt/…`, `gemini/…`.
-2. 작업 시작 전 연결된 GitHub 이슈에 **진행 중** 상태, 담당, 기준 커밋 SHA, 작업 범위 및 파일을 기록합니다. `docs/collab/HANDOFF.md`에도 작업 시작과 종료를 남깁니다. 다른 에이전트가 진행 중인 파일은 건드리지 않습니다.
-3. 다른 에이전트가 구현 PR을 리뷰합니다. 리뷰 의견은 PR에 기록하고 리뷰한 커밋 SHA를 남깁니다.
-4. 작업을 마치면 이슈와 HANDOFF.md에 **변경 사항, 관련 감사 ID, PR, 테스트 결과, 남은 문제 및 다음 담당**을 기록합니다. 감사 결과는 기준 SHA와 파일·줄을 함께 남깁니다.
+1. **작업 하나 = 브랜치 하나 = PR 하나.** 브랜치 이름은 `claude/…`. 최신 `main`에서 만듭니다.
+2. 작업 시작 전 연결된 GitHub 이슈에 기준 커밋 SHA, 작업 범위와 파일을 기록합니다. `docs/collab/HANDOFF.md`에도 작업 시작과 종료를 남깁니다.
+3. PR을 열기 전에 diff 전체를 다시 읽는 **자체 리뷰**를 하고, 결과와 리뷰한 커밋 SHA를 PR에 남깁니다.
+4. 작업을 마치면 이슈와 HANDOFF.md에 **변경 사항, 관련 감사 ID, PR, 테스트 결과, 남은 문제**를 기록합니다.
 5. 병합 전 PR의 최신 커밋에서 `npm test`와 GitHub Actions 테스트가 통과해야 합니다.
-6. `main`에 직접 푸시하지 않습니다. 병합은 사용자가 결정합니다.
+6. `main`에 직접 푸시하지 않습니다. 병합은 사용자가 승인한 뒤에만 합니다.

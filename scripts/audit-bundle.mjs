@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// 다른 AI(주로 Gemini 웹)에 붙여 넣을 코드 감사 요청 묶음을 만듭니다.
+// 코드 감사 요청 묶음(요청문 + 줄 번호가 붙은 소스)을 만듭니다.
 // 사용법: node scripts/audit-bundle.mjs [출력 경로]   (기본: audit-bundle.md)
 // 감사 요청문 + 파일 목록 + 줄 번호가 붙은 소스 전문을 Markdown 파일 하나로 씁니다.
 import { readFile, readdir, writeFile } from "node:fs/promises";
@@ -49,7 +49,7 @@ const totalLines = files.reduce((sum, f) => sum + f.lines.length, 0);
 
 const request = `# 코드 감사 요청 — ChatGPT to Notion Hybrid Copy v${manifest.version} (commit ${commit})
 
-너는 Claude·GPT·Gemini 세 AI가 함께 개발하는 Chrome 확장 프로그램(Manifest V3)의 **감사 담당**이다.
+너는 Chrome 확장 프로그램(Manifest V3)의 **감사 담당**이다.
 이 문서에는 프로젝트 규칙(AGENTS.md)과 extension/ 폴더 전체 소스(vendor 제외), 단위 테스트가 줄 번호와 함께 들어 있다.
 코드를 고치지 말고, 아래 형식의 **감사 보고서**만 써라.
 
@@ -75,7 +75,7 @@ const request = `# 코드 감사 요청 — ChatGPT to Notion Hybrid Copy v${man
 ## 보고서 형식 (이 형식 그대로, Markdown으로)
 
 \`\`\`markdown
-# 코드 감사 — ${today} · Gemini · commit ${commit}
+# 코드 감사 — ${today} · <작성자> · commit ${commit}
 
 ## 요약
 - 가장 위험한 문제 3개를 한 줄씩
@@ -92,7 +92,7 @@ const request = `# 코드 감사 요청 — ChatGPT to Notion Hybrid Copy v${man
 ## 4. 테스트 공백
 ## 5. 구조 제안 (선택)
 ## 6. ROADMAP 추가 제안
-| 제목 | 근거(A-ID) | 제안 담당(Claude/GPT/Gemini) | 우선순위 |
+| 제목 | 근거(A-ID) | 우선순위 |
 \`\`\`
 
 심각도가 높은 순서로 정렬하라. 확신이 없는 지적을 늘리기보다 확실한 것을 정확하게 써라.

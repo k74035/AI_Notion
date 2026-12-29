@@ -1,6 +1,6 @@
 # 작업 보드 · 인수인계 기록
 
-모든 에이전트가 작업을 시작할 때와 마칠 때 이 파일을 갱신합니다. 새 기록은 **위에** 추가합니다. 실시간 진행 상태와 리뷰 의견은 연결된 GitHub 이슈와 PR에서 확인합니다.
+작업을 시작할 때와 마칠 때 이 파일을 갱신합니다. 2026-12-29부터 모든 작업은 Claude가 맡고, 병합은 사용자가 승인합니다. 새 기록은 **위에** 추가합니다. 실시간 진행 상태와 리뷰 의견은 연결된 GitHub 이슈와 PR에서 확인합니다.
 
 ---
 
@@ -12,13 +12,24 @@
 | [T-002](https://github.com/k74035/AI_Notion/issues/1) | R-04 | Gemini | Claude | `gpt/gemini-audit-handoff` | `docs/collab/audit/` | [PR #6 병합 완료](https://github.com/k74035/AI_Notion/pull/6) |
 | [T-003](https://github.com/k74035/AI_Notion/issues/2) | R-04, R-05 | Claude | GPT | `claude/audit-triage` | 감사 검증 기록, ROADMAP, 설계 | A-01–A-06, A-09, A-10, A-12 판정 완료. 나머지 검증 진행 |
 | T-004 선행 수정 | R-05 | GPT | Claude, Gemini | `gpt/fix-a01-a03-transfer` | notion-writer.js, notion-direct.js, tests/writer.mjs, HANDOFF.md | [PR #7 병합 완료](https://github.com/k74035/AI_Notion/pull/7) |
-| T-004 선행 수정 (A-02·A-06) | R-05 | GPT | Claude, Gemini | `gpt/fix-a02-a06-copy-paths` | content.js, tests/content-copy.mjs, package.json, AGENTS.md, HANDOFF.md | [PR #9 병합 완료](https://github.com/k74035/AI_Notion/pull/9) (`5adb3f2`). Gemini 사후 리뷰 대기 |
-| [T-004](https://github.com/k74035/AI_Notion/issues/3) | R-05 | GPT | Claude | `gpt/source-adapter` | A-04·A-09·A-10: `content.js`, `notion-messages.js`, `notion-direct.js`, `notion-paste.js`, `background.js`, 새 `source-hosts.js`, `manifest.json`, AGENTS.md 5절, 테스트 | [범위 확정](https://github.com/k74035/AI_Notion/issues/2), GPT 착수 대기. 이후 R-05 어댑터 분리 |
-| [T-005](https://github.com/k74035/AI_Notion/issues/4) | R-05 | Claude | 필요 시 Gemini 추가 리뷰 | T-004의 PR | PR 리뷰 및 검증 기록 | PR #7·#9 리뷰 완료, A-04·A-09·A-10 PR 대기 |
+| T-004 선행 수정 (A-02·A-06) | R-05 | GPT | Claude, Gemini | `gpt/fix-a02-a06-copy-paths` | content.js, tests/content-copy.mjs, package.json, AGENTS.md, HANDOFF.md | [PR #9 병합 완료](https://github.com/k74035/AI_Notion/pull/9) (`5adb3f2`). Gemini 사후 리뷰 완료 (차단 없음) |
+| [T-004](https://github.com/k74035/AI_Notion/issues/3) | R-05 | Claude | 자체 리뷰 + 사용자 승인 | `claude/…` | A-04·A-09·A-10: `content.js`, `notion-messages.js`, `notion-direct.js`, `notion-paste.js`, `background.js`, 새 `source-hosts.js`, `manifest.json`, AGENTS.md 5절, 테스트 | [범위 확정](https://github.com/k74035/AI_Notion/issues/2), Claude 착수 대기. 이후 R-05 어댑터 분리 |
+| [T-005](https://github.com/k74035/AI_Notion/issues/4) | R-05 | Claude | — | T-004의 PR | PR 리뷰 및 검증 기록 | PR #7·#9 리뷰 완료. 협업 종료로 닫음 (리뷰는 각 PR의 자체 리뷰로 대체) |
 
 ---
 
 ## 기록
+
+### 2026-12-29 · 3-AI 협업 종료, Claude 단독 체제로 전환 · Claude
+
+- 사용자 결정으로 Claude·GPT·Gemini 협업을 끝내고, 이 프로젝트를 Claude 단독 개발로 바꿨습니다. 병합은 계속 사용자가 승인합니다.
+- 기준 `main` `0fc90d06c82643e174ca42531966f2264219a8a0` (PR #10 병합). 확장 코드는 바꾸지 않았습니다.
+- 바꾼 문서: `AGENTS.md`, `CLAUDE.md`, `docs/collab/WORKFLOW.md`, `ROADMAP.md`, 이 파일, `docs/collab/audit/README.md`, `.github/pull_request_template.md`, `README.md`. 교차 리뷰는 자체 리뷰로 바꿨습니다.
+- 지운 파일: `GEMINI.md`, `docs/collab/PROMPTS.md` (다른 AI용 지시문).
+- 남긴 것: 아래 기록, [감사 보고서](audit/2026-12-20-gemini.md), PR #5–#10. 협업 기간의 이력입니다.
+- PR #9 사후 리뷰(Gemini, 12-29)는 차단 지적 없이 끝났습니다 ([리뷰](https://github.com/k74035/AI_Notion/pull/9#pullrequestreview-6543388912)).
+- 정정: 12-21 기록의 "CHANGELOG에 A-01·A-02·A-03을 기록"에는 A-06(진단 번호) 항목도 포함됩니다.
+- 다음 작업: Claude가 [#3](https://github.com/k74035/AI_Notion/issues/3)의 A-04·A-09·A-10을 구현합니다. 범위와 완료 기준은 [#2 판정](https://github.com/k74035/AI_Notion/issues/2#issuecomment-7912118302)을 그대로 씁니다.
 
 ### 2026-12-21 · 저장소 현황 정리 · Claude (관제탑)
 
@@ -124,9 +135,9 @@
 - npm test: N개 통과 / 실패 N
 - 실제 ChatGPT·Notion 확인: 했음 / 미검증
 
-**리뷰 지적 (리뷰어가 작성)**
+**자체 리뷰 (리뷰한 SHA, 지적)**
 - [ ]
 
-**남은 문제 · 다음 작업 · 다음 담당**
+**남은 문제 · 다음 작업**
 -
 ```
